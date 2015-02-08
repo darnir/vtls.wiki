@@ -7,6 +7,9 @@ On this wiki page we should list out the design decisions that are being taken f
 ## Type of library
 libvtls will be a *shared-object library* that applications can dynamically link to.
 
+## License
+This should be one of the lesser contested decisions. An MIT or a BSD license should the ideal choice. 
+
 ## Only client or client and server side API?
 This is currently being debated on the [vtls mailing list](https://lists.mayfirst.org/mailman/listinfo/vtls). While it is true that supporting server-side TLS APIs will be extremely difficult, even some rudimentary support might be useful to a variety of application developers. Current consensus *seems* to be at, "it would be a good feature to have in the future, but client-side support only for now"
 
@@ -27,4 +30,18 @@ I couldn't find the others in the source. Daniel could you please complete this 
 
 Supporting more libraries will remain the goal of vtls. However, for now vtls will support only the above listed TLS libraries until such a time as there is a stable release of vtls with complete client-side support for the above libraries. Supporting additional TLS libraries should only be done later.
 
+## What C interfaces would vtls need to expose?
+The exposed interface will The interface being currently used by vtls in libcurl is considered to be a good starting point. However, soon enough, that interface will start falling short of the requirements and will have to be extended / amended.  
+*This topic requires more discussion*
 
+## Portability
+*How portable should vtls be?*  
+vtls should aim for supporting POSIX systems with the exception of Windows, since a native Windows library already exists within vtls.  
+Apart from that, the code should be strongly C89 compatible. There are still lots of compilers and architectures that do not support C99 properly. We want vtls to run on such machines and hence stick to C89 only.
+
+## Runtime selection vs. Build-time selection?
+* Should it be possible to build a package against vtls, and then at run-time have it adopt a different TLS implementation?*  
+This topic is currently still being discussed on the mailing list with little available information. Distro maintainers want Build-Time selection. It would be easier for the vtls developers to maintain a build-time selection too. But this removes some amount of freedom from the users.
+
+## Bindings for other High Level Languages
+vtls will currently focus purely on a good and easy to use C API. Others are free to work with vtls and develop language bindings as they wish
