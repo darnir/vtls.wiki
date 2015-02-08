@@ -31,8 +31,30 @@ I couldn't find the others in the source. Daniel could you please complete this 
 Supporting more libraries will remain the goal of vtls. However, for now vtls will support only the above listed TLS libraries until such a time as there is a stable release of vtls with complete client-side support for the above libraries. Supporting additional TLS libraries should only be done later.
 
 ## What C interfaces would vtls need to expose?
-The exposed interface will The interface being currently used by vtls in libcurl is considered to be a good starting point. However, soon enough, that interface will start falling short of the requirements and will have to be extended / amended.  
-*This topic requires more discussion*
+The exposed interface will The interface being currently used by vtls in libcurl is considered to be a good starting point. However, soon enough, that interface will start falling short of the requirements and will have to be extended / amended.
+
+However, most have voiced their opinions that they would prefer to develop an interface that is simple to use rather than flexible. The whole idea of vtls is to abstract the hide the idiosyncrasies of the different TLS libraries from application authors. Tim Ruehsen provided the following, very simple API which would be enough for most use cases:
+```
+ssl_global_init(global settings)
+ session = ssl_open(session config)
+  ssl_write(session)
+  ssl_read(session)
+  ...
+ ssl_close(session)
+ssl_global_deinit()
+```
+
+## Starting new sessions
+*Should vtls require an open network socket or shoudl it handle all of that internally based on IP/Hostname?*
+vtls should remain just that, A virtual TLS Library and should not handle network operations at all. It should provide an interface for only those functionalities which actual TLS libraries provide.
+
+## Defaults and Best Practices
+*While this question was raised by dkg, there's been no discussion about it at all.*
+vtls should provide a sane set of defaults that works across all the major TLS libraries. Employing best practices for security based code should no longer be the onus of each application developer. vtls should provide those by default. What exactly are sane defaults and best practices? We need to come up with a list for that; but dkg provided the following reading material:
+
+* https://bettercrypto.org/
+* https://tools.ietf.org/html/draft-ietf-uta-tls-bcp
+
 
 ## Portability
 *How portable should vtls be?*  
