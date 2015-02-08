@@ -17,16 +17,16 @@ This is currently being debated on the [vtls mailing list](https://lists.mayfirs
 vtls under libcurl currently supports 11 TLS libraries:
 
 1. axTLS
-2. DarwinSSL
-3. CyaSSL
+2. DarwinSSL (also known as SecureTransport)
+3. CyaSSL (soon to be known as WolfSSL)
 4. GSKit
 5. GnuTLS
 6. NSS
 7. OpenSSL
-8. PolarSSL
-
-I couldn't find the others in the source. Daniel could you please complete this list?
--Darshit
+8. BoringSSL (an OpenSSL fork maintained by Google)
+9. libressl (an OpenSSL fork maintained by the OpenBSD team)
+10. PolarSSL
+11. schannel
 
 Supporting more libraries will remain the goal of vtls. However, for now vtls will support only the above listed TLS libraries until such a time as there is a stable release of vtls with complete client-side support for the above libraries. Supporting additional TLS libraries should only be done later.
 
