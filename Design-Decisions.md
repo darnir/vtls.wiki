@@ -12,14 +12,16 @@ This is currently being debated on the [vtls mailing list](https://lists.mayfirs
 
 ## Support for more TLS libraries
 vtls under libcurl currently supports 11 TLS libraries:
-    1 axTLS
-    2 DarwinSSL
-    3 CyaSSL
-    4 GSKit
-    5 GnuTLS
-    6 NSS
-    7 OpenSSL
-    8 PolarSSL
+
+1. axTLS
+2. DarwinSSL
+3. CyaSSL
+4. GSKit
+5. GnuTLS
+6. NSS
+7. OpenSSL
+8. PolarSSL
+
 I couldn't find the others in the source. Daniel could you please complete this list?
 -Darshit
 
