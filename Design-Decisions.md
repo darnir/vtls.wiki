@@ -7,8 +7,12 @@ On this wiki page we should list out the design decisions that are being taken f
 ## Type of library
 libvtls will be a *shared-object library* that applications can dynamically link to.
 
+Daniel: but that really doesn't exclude that users should be able to build it statically, or even embed the complete source into other projects - even if discouraged.
+
 ## License
 This should be one of the lesser contested decisions. An MIT or a BSD license should the ideal choice. 
+
+Daniel: being based on libcurl's code, it is MIT licensed already and it would be quirky and tiresome to try to change it. I suggest we stick to that license.
 
 ## Only client or client and server side API?
 This is currently being debated on the [vtls mailing list](https://lists.mayfirst.org/mailman/listinfo/vtls). While it is true that supporting server-side TLS APIs will be extremely difficult, even some rudimentary support might be useful to a variety of application developers. Current consensus *seems* to be at, "it would be a good feature to have in the future, but client-side support only for now"
