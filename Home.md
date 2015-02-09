@@ -7,3 +7,6 @@ The code for vtls was originally written by Daniel Stenberg and others for libcu
 ### Contribute
 Currently, vtls is in the design phase. Most discussions happen on the [vtls mailing list](https://lists.mayfirst.org/mailman/listinfo/vtls). A summary of the discussions and the design decisions can be found on the [[Design Decisions|Design Decisions]] page 
 
+### Supported platforms
+- Linux (maintained distributions)
+- Solaris 10
